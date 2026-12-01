@@ -76,8 +76,8 @@ TEST(ClusterTrackerTest, ObservationOrderCanAffectAssociation)
 
     // Two initial tracks.
     const std::vector<Point2D> initial = {
-        {0.0f, 0.0f},
-        {2.0f, 0.0f}
+    {0.0f, 0.0f},
+    {2.0f, 0.0f}
     };
 
     tracker_ab.update(initial);
@@ -85,13 +85,13 @@ TEST(ClusterTrackerTest, ObservationOrderCanAffectAssociation)
 
     // Same observations, different order.
     tracker_ab.update({
-      {0.9f, 0.0f},
-      {1.1f, 0.0f}
+    {0.9f, 0.0f},
+    {1.1f, 0.0f}
     });
 
     tracker_ba.update({
-      {1.1f, 0.0f},
-      {0.9f, 0.0f}
+    {1.1f, 0.0f},
+    {0.9f, 0.0f}
     });
 
     ASSERT_EQ(tracker_ab.tracks().size(), 2u);
