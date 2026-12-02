@@ -11,6 +11,32 @@ find_package(ament_cmake REQUIRED)
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
 
+add_library(
+        occupancy_grid
+        src/occupancy_grid.cpp
+)
+
+target_include_directories(
+        occupancy_grid PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:include>
+)
+
+install(
+        TARGETS occupancy_grid
+        EXPORT export_occupancy_grid
+        ARCHIVE DESTINATION lib
+        LIBRARY DESTINATION lib
+)
+
+install(
+        DIRECTORY include/
+        DESTINATION include
+)
+
+ament_export_targets(export_occupancy_grid HAS_LIBRARY_TARGET)
+ament_export_include_directories(include)
+
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   # the following line skips the linter which checks for copyrights
@@ -21,6 +47,10 @@ if(BUILD_TESTING)
   # a copyright and license is added to all source files
   set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
+
+  find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_occupancy_grid test/test_occupancy_grid.cpp)
+  target_link_libraries(test_occupancy_grid occupancy_grid)
 endif()
 
 ament_package()
