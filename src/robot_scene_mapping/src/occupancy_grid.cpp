@@ -94,7 +94,7 @@ namespace robot_scene_mapping {
         return height_;
     }
 
-    std::size_t OccupancyGrid::resolution() const {
+    double OccupancyGrid::resolution() const {
         return resolution_;
     }
 
