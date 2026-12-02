@@ -45,20 +45,20 @@ namespace robot_scene_mapping {
             return std::nullopt;
         }
 
-        return GridIndex(
+        return GridIndex{
             static_cast<std::size_t>(std::floor(gx)),
             static_cast<std::size_t>(std::floor(gy))
-        );
+        };
     }
 
     WorldPoint OccupancyGrid::grid_to_world(
         std::size_t x, std::size_t y) const {
         flat_index(x, y);
 
-        return WorldPoint(
+        return WorldPoint{
             origin_x_ + (static_cast<double>(x) + 0.5) * resolution_,
             origin_y_ + (static_cast<double>(y) + 0.5) * resolution_
-        );
+        };
     }
 
     std::size_t OccupancyGrid::flat_index(
