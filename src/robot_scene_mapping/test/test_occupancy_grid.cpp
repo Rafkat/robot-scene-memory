@@ -63,3 +63,63 @@ TEST(OccupancyGridTest, StoresOccupancyValues)
     EXPECT_THROW(grid.set(200, 120, 100),
                  std::out_of_range);
 }
+
+TEST(OccupancyGridTest, TraceHorizontalRay)
+{
+    OccupancyGrid grid(10, 10, 1.0, 0.0, 0.0);
+
+    const auto cells = grid.trace_ray({1, 2}, {5, 2});
+
+    ASSERT_EQ(cells.size(), 5u);
+
+    for (std::size_t i = 0; i < cells.size(); ++i) {
+        EXPECT_EQ(cells[i].x, i + 1);
+        EXPECT_EQ(cells[i].y, 2u);
+    }
+}
+
+TEST(OccupancyGridTest, TraceDiagonalRay)
+{
+    OccupancyGrid grid(10, 10, 1.0, 0.0, 0.0);
+
+    const auto cells = grid.trace_ray({1, 1}, {4, 4});
+
+    ASSERT_EQ(cells.size(), 4u);
+
+    for (std::size_t i = 0; i < cells.size(); ++i) {
+        EXPECT_EQ(cells[i].x, i + 1);
+        EXPECT_EQ(cells[i].y, i + 1);
+    }
+}
+
+TEST(OccupancyGridTest, TraceReverseRay)
+{
+    OccupancyGrid grid(10, 10, 1.0, 0.0, 0.0);
+
+    const auto cells = grid.trace_ray({5, 2}, {1, 2});
+
+    ASSERT_EQ(cells.size(), 5u);
+
+    EXPECT_EQ(cells.front().x, 5u);
+    EXPECT_EQ(cells.back().x, 1u);
+}
+
+TEST(OccupancyGridTest, TraceSingleCell)
+{
+    OccupancyGrid grid(10, 10, 1.0, 0.0, 0.0);
+
+    const auto cells = grid.trace_ray({3, 3}, {3, 3});
+
+    ASSERT_EQ(cells.size(), 1u);
+    EXPECT_EQ(cells[0].x, 3u);
+    EXPECT_EQ(cells[0].y, 3u);
+}
+
+TEST(OccupancyGridTest, RejectsRayOutsideMap)
+{
+    OccupancyGrid grid(10, 10, 1.0, 0.0, 0.0);
+
+    EXPECT_THROW(
+      grid.trace_ray({0, 0}, {10, 5}),
+      std::out_of_range);
+}

@@ -50,6 +50,9 @@ public:
 
   const std::vector<std::int8_t> & data() const;
 
+  std::vector<GridIndex> trace_ray(
+    GridIndex start,
+    GridIndex end) const;
 private:
   std::size_t flat_index(
     std::size_t x, std::size_t y) const;

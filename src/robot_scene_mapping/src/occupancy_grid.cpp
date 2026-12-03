@@ -5,6 +5,9 @@
 
 #include <cmath>
 #include <stdexcept>
+#include <algorithm>
+#include <cstdint>
+#include <limits>
 
 namespace robot_scene_mapping
 {
@@ -114,4 +117,62 @@ const std::vector<std::int8_t> & OccupancyGrid::data() const
 {
   return data_;
 }
+
+  std::vector<GridIndex> OccupancyGrid::trace_ray(
+    GridIndex start,
+    GridIndex end) const {
+  flat_index(start.x, start.y);
+  flat_index(end.x, end.y);
+
+  const auto max_coord = static_cast<std::size_t>(
+    std::numeric_limits<std::int32_t>::max());
+
+  if (width_ >= max_coord || height_ >= max_coord) {
+    throw std::invalid_argument("Grid is too large");
+  }
+
+  std::int64_t x = static_cast<std::int64_t>(start.x);
+  std::int64_t y = static_cast<std::int64_t>(start.y);
+
+  const std::int64_t x1 = static_cast<std::int64_t>(end.x);
+  const std::int64_t y1 = static_cast<std::int64_t>(end.y);
+
+  const std::int64_t dx = std::abs(x1 - x);
+  const std::int64_t dy = std::abs(y1 - y);
+
+  const std::int64_t sx = x < x1 ? 1 : -1;
+  const std::int64_t sy = y < y1 ? 1 : -1;
+
+  std::int64_t error = dx - dy;
+
+  std::vector<GridIndex> cells;
+  cells.reserve(static_cast<std::size_t>(std::max(dx, dy) + 1));
+
+  while (true) {
+    cells.push_back({
+    static_cast<std::size_t>(x),
+    static_cast<std::size_t>(y)
+    });
+
+    if (x == x1 && y == y1) {
+      break;
+    }
+
+    const std::int64_t e2 = 2 * error;
+
+    if (e2 > -dy) {
+      error -= dy;
+      x += sx;
+    }
+
+    if (e2 < dx) {
+      error += dx;
+      y += sy;
+    }
+  }
+
+  return cells;
+
+}
+
 }
