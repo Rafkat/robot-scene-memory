@@ -34,9 +34,9 @@ void OccupancyMapper::update_cell(
             kMaxLogOdds);
 
   std::cout << "Cell (" << cell.x << ", "
-          << cell.y << ")"
-          << " old L=" << value
-          << " evidence=" << evidence;
+            << cell.y << ")"
+            << " old L=" << value
+            << " evidence=" << evidence;
 
   const double probability = 1.0 / (1.0 + std::exp(-value));
 
