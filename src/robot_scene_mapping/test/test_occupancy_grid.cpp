@@ -73,8 +73,8 @@ TEST(OccupancyGridTest, TraceHorizontalRay)
     ASSERT_EQ(cells.size(), 5u);
 
     for (std::size_t i = 0; i < cells.size(); ++i) {
-        EXPECT_EQ(cells[i].x, i + 1);
-        EXPECT_EQ(cells[i].y, 2u);
+    EXPECT_EQ(cells[i].x, i + 1);
+    EXPECT_EQ(cells[i].y, 2u);
     }
 }
 
@@ -87,8 +87,8 @@ TEST(OccupancyGridTest, TraceDiagonalRay)
     ASSERT_EQ(cells.size(), 4u);
 
     for (std::size_t i = 0; i < cells.size(); ++i) {
-        EXPECT_EQ(cells[i].x, i + 1);
-        EXPECT_EQ(cells[i].y, i + 1);
+    EXPECT_EQ(cells[i].x, i + 1);
+    EXPECT_EQ(cells[i].y, i + 1);
     }
 }
 

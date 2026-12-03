@@ -118,9 +118,10 @@ const std::vector<std::int8_t> & OccupancyGrid::data() const
   return data_;
 }
 
-  std::vector<GridIndex> OccupancyGrid::trace_ray(
-    GridIndex start,
-    GridIndex end) const {
+std::vector<GridIndex> OccupancyGrid::trace_ray(
+  GridIndex start,
+  GridIndex end) const
+{
   flat_index(start.x, start.y);
   flat_index(end.x, end.y);
 
@@ -150,8 +151,8 @@ const std::vector<std::int8_t> & OccupancyGrid::data() const
 
   while (true) {
     cells.push_back({
-    static_cast<std::size_t>(x),
-    static_cast<std::size_t>(y)
+        static_cast<std::size_t>(x),
+        static_cast<std::size_t>(y)
     });
 
     if (x == x1 && y == y1) {
