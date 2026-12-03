@@ -16,14 +16,30 @@ add_library(
         src/occupancy_grid.cpp
 )
 
+add_library(
+        occupancy_mapper
+        src/occupancy_mapper.cpp
+)
+
 target_include_directories(
         occupancy_grid PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
         $<INSTALL_INTERFACE:include>
 )
 
+target_include_directories(
+        occupancy_mapper PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:include>
+)
+
+target_link_libraries(
+        occupancy_mapper PUBLIC
+        occupancy_grid
+)
+
 install(
-        TARGETS occupancy_grid
+        TARGETS occupancy_grid occupancy_mapper
         EXPORT export_occupancy_grid
         ARCHIVE DESTINATION lib
         LIBRARY DESTINATION lib
@@ -51,6 +67,9 @@ if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
   ament_add_gtest(test_occupancy_grid test/test_occupancy_grid.cpp)
   target_link_libraries(test_occupancy_grid occupancy_grid)
+
+  ament_add_gtest(test_occupancy_mapper test/test_occupancy_mapper.cpp)
+  target_link_libraries(test_occupancy_mapper occupancy_mapper)
 endif()
 
 ament_package()
