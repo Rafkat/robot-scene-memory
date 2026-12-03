@@ -22,7 +22,7 @@ TEST(OccupancyMapperTest, MarksFreeAndOccupied)
     mapper.update_ray({1, 2}, {5, 2}, true);
 
     for (std::size_t x = 1; x < 5; ++x) {
-        EXPECT_LT(mapper.grid().at(x, 2), 50);
+    EXPECT_LT(mapper.grid().at(x, 2), 50);
     }
 
     EXPECT_GT(mapper.grid().at(5, 2), 50);
@@ -49,7 +49,7 @@ TEST(OccupancyMapperTest, NoHitMarksOnlyFreeCells)
     mapper.update_ray({1, 2}, {5, 2}, false);
 
     for (std::size_t x = 1; x <= 5; ++x) {
-        EXPECT_LT(mapper.grid().at(x, 2), 50);
+    EXPECT_LT(mapper.grid().at(x, 2), 50);
     }
 
     EXPECT_EQ(mapper.grid().at(6, 2), -1);
@@ -64,7 +64,7 @@ TEST(OccupancyMapperTest, EvidenceCanReverse)
 
     // Later rays pass through the previously occupied cell.
     for (int i = 0; i < 5; ++i) {
-        mapper.update_ray({1, 2}, {7, 2}, false);
+    mapper.update_ray({1, 2}, {7, 2}, false);
     }
 
     EXPECT_LT(mapper.grid().at(5, 2), 50);

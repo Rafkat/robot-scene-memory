@@ -8,59 +8,63 @@
 #include <cstdint>
 
 
-namespace robot_scene_mapping {
-    OccupancyMapper::OccupancyMapper(
-        std::size_t width,
-        std::size_t height,
-        double resolution,
-        double origin_x,
-        double origin_y)
-    : grid_(width, height, resolution, origin_x, origin_y),
-    log_odds_(grid_.data().size(), 0.0) {}
+namespace robot_scene_mapping
+{
+OccupancyMapper::OccupancyMapper(
+  std::size_t width,
+  std::size_t height,
+  double resolution,
+  double origin_x,
+  double origin_y)
+: grid_(width, height, resolution, origin_x, origin_y),
+  log_odds_(grid_.data().size(), 0.0) {}
 
-    void OccupancyMapper::update_cell(
-        GridIndex cell,
-        double evidence) {
-        const std::size_t index = cell.y * grid_.width() + cell.x;
+void OccupancyMapper::update_cell(
+  GridIndex cell,
+  double evidence)
+{
+  const std::size_t index = cell.y * grid_.width() + cell.x;
 
-        double & value = log_odds_[index];
+  double & value = log_odds_[index];
 
-        value = std::clamp(
+  value = std::clamp(
             value + evidence,
             kMinLogOdds,
             kMaxLogOdds);
 
-        const double probability = 1.0 / (1.0 + std::exp(-value));
+  const double probability = 1.0 / (1.0 + std::exp(-value));
 
-        const auto occupancy = static_cast<std::int8_t>(std::lround(probability * 100.0));
+  const auto occupancy = static_cast<std::int8_t>(std::lround(probability * 100.0));
 
-        grid_.set(cell.x, cell.y, occupancy);
-    }
+  grid_.set(cell.x, cell.y, occupancy);
+}
 
-    void OccupancyMapper::update_ray(
-        GridIndex start,
-        GridIndex end,
-        bool hit_obstacle) {
+void OccupancyMapper::update_ray(
+  GridIndex start,
+  GridIndex end,
+  bool hit_obstacle)
+{
 
-        const auto cells = grid_.trace_ray(start, end);
+  const auto cells = grid_.trace_ray(start, end);
 
-        if (cells.empty()) {
-            return;
-        }
+  if (cells.empty()) {
+    return;
+  }
 
-        const std::size_t free_count =
-            hit_obstacle ? cells.size() - 1 : cells.size();
+  const std::size_t free_count =
+    hit_obstacle ? cells.size() - 1 : cells.size();
 
-        for (std::size_t i = 0; i < free_count; ++i) {
-            update_cell(cells[i], kFreeUpdate);
-        }
+  for (std::size_t i = 0; i < free_count; ++i) {
+    update_cell(cells[i], kFreeUpdate);
+  }
 
-        if (hit_obstacle) {
-            update_cell(cells.back(), kOccupiedUpdate);
-        }
-    }
+  if (hit_obstacle) {
+    update_cell(cells.back(), kOccupiedUpdate);
+  }
+}
 
-    const OccupancyGrid & OccupancyMapper::grid() const {
-        return grid_;
-    }
+const OccupancyGrid & OccupancyMapper::grid() const
+{
+  return grid_;
+}
 }
