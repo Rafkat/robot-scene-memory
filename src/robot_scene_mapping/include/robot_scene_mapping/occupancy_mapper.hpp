@@ -35,7 +35,7 @@ private:
 
   static constexpr double kFreeUpdate = -0.4;
   static constexpr double kOccupiedUpdate = 0.85;
-  static constexpr double kMinLogOdds = -0.4;
-  static constexpr double kMaxLogOdds = 0.4;
+  static constexpr double kMinLogOdds = -4.0;
+  static constexpr double kMaxLogOdds = 4.0;
 };
 }

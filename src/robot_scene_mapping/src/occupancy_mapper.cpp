@@ -33,19 +33,9 @@ void OccupancyMapper::update_cell(
             kMinLogOdds,
             kMaxLogOdds);
 
-  std::cout << "Cell (" << cell.x << ", "
-            << cell.y << ")"
-            << " old L=" << value
-            << " evidence=" << evidence;
-
   const double probability = 1.0 / (1.0 + std::exp(-value));
 
   const auto occupancy = static_cast<std::int8_t>(std::lround(probability * 100.0));
-
-  std::cout << " new L=" << value
-            << " occupancy="
-            << static_cast<int>(occupancy)
-            << '\n';
 
   grid_.set(cell.x, cell.y, occupancy);
 }
