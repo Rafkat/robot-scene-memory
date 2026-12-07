@@ -47,13 +47,14 @@ namespace robot_scene_mapping {
         rclcpp::TimerBase::SharedPtr timer_;
 
     };
+}
 
-    int main(int argc, char** argv) {
-        rclcpp::init(argc, argv);
 
-        rclcpp::spin(std::make_shared<robot_scene_mapping::OccupancyMapperNode>());
+int main(int argc, char** argv) {
+    rclcpp::init(argc, argv);
 
-        rclcpp::shutdown();
-        return 0;
-    }
+    rclcpp::spin(std::make_shared<robot_scene_mapping::OccupancyMapperNode>());
+
+    rclcpp::shutdown();
+    return 0;
 }
