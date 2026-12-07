@@ -12,7 +12,7 @@
 using namespace std::chrono_literals;
 
 namespace robot_scene_mapping {
-    class OccupancyMappedNode : public rclcpp::Node {
+    class OccupancyMapperNode : public rclcpp::Node {
     public:
         OccupancyMapperNode()
         : rclcpp::Node("occupancy_mapper_node"),
