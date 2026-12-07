@@ -7,6 +7,8 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(nav_msgs REQUIRED)
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
@@ -19,6 +21,11 @@ add_library(
 add_library(
         occupancy_mapper
         src/occupancy_mapper.cpp
+)
+
+add_executable(
+        occupancy_mapper_node
+        src/occupancy_mapper_node.cpp
 )
 
 target_include_directories(
@@ -38,6 +45,14 @@ target_link_libraries(
         occupancy_grid
 )
 
+ament_target_dependencies(
+        occupancy_mapper_node
+        rclcpp
+        nav_msgs
+)
+
+target_link_libraries(occupancy_mapper_node occupancy_mapper)
+
 install(
         TARGETS occupancy_grid occupancy_mapper
         EXPORT export_occupancy_grid
@@ -48,6 +63,11 @@ install(
 install(
         DIRECTORY include/
         DESTINATION include
+)
+
+install(
+        TARGETS occupancy_mapper_node
+        DESTINATION lib/${PROJECT_NAME}
 )
 
 ament_export_targets(export_occupancy_grid HAS_LIBRARY_TARGET)
